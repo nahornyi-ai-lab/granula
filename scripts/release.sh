@@ -84,7 +84,7 @@ echo "== $OUT"; cat "$OUT/SHA256SUMS.txt"; echo "CDHash $(cat "$OUT/cdhash.txt")
 (( DRAFT )) || exit 0
 echo "== draft release v$VERSION"
 { cat "$NOTES"; printf '\n## SHA-256\n\n```\n'; cat "$OUT/SHA256SUMS.txt"; printf '```\n'; } > "$OUT/notes.md"
-TITLE="Granula $VERSION (alpha)"
+TITLE="Granula $VERSION"
 if [[ $STATE == none ]]; then
   gh release create "v$VERSION" -R $REPO --draft --target "$HEAD_SHA" --title "$TITLE" \
     --notes-file "$OUT/notes.md" "$OUT/Granula.dmg" "$OUT/SHA256SUMS.txt"

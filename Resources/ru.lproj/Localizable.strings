@@ -61,7 +61,7 @@
 "Failed to load: %@" = "Не загрузилась: %@";
 "For the next meeting" = "К следующей встрече";
 "For this meeting" = "Для этой встречи";
-"Four steps, once. Audio and transcripts stay on this Mac; for the AI summary the transcript text is sent to Claude." = "Четыре шага, один раз. Звук и расшифровка остаются на этом Mac; для ИИ-итога текст расшифровки отправляется в Claude.";
+"Four steps, once. Audio and transcripts stay on this Mac. For the AI summary, the transcript text, your notes, the meeting context and the meeting's title, date and attendees are sent to Claude; never the audio." = "Четыре шага, один раз. Звук и расшифровки остаются на этом Mac. Для ИИ-итога в Claude отправляются текст расшифровки, ваши заметки, контекст встречи и её название, дата и участники; звук — никогда.";
 "From" = "С языка";
 "General meeting" = "Общая встреча";
 "Gist" = "Суть";

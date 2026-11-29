@@ -61,7 +61,7 @@
 "Failed to load: %@" = "No se cargó: %@";
 "For the next meeting" = "Para la próxima reunión";
 "For this meeting" = "Para esta reunión";
-"Four steps, once. Audio and transcripts stay on this Mac; for the AI summary the transcript text is sent to Claude." = "Cuatro pasos, una sola vez. El audio y la transcripción se quedan en este Mac; para el resumen con IA, el texto de la transcripción se envía a Claude.";
+"Four steps, once. Audio and transcripts stay on this Mac. For the AI summary, the transcript text, your notes, the meeting context and the meeting's title, date and attendees are sent to Claude; never the audio." = "Cuatro pasos, una sola vez. El audio y las transcripciones se quedan en este Mac. Para el resumen con IA se envían a Claude el texto de la transcripción, tus notas, el contexto de la reunión y su título, fecha y participantes; nunca el audio.";
 "From" = "Desde";
 "General meeting" = "Reunión general";
 "Gist" = "Lo esencial";

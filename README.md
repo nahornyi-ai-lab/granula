@@ -14,7 +14,7 @@ Recording, transcription and translation stay on your Mac.</p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
 <img src="https://img.shields.io/badge/macOS-14.4%2B-orange.svg" alt="macOS 14.4+">
 <img src="https://img.shields.io/badge/Transcription-on--device-E2701F.svg" alt="Transcription: on-device">
-<img src="https://img.shields.io/badge/Status-alpha-yellow.svg" alt="Status: alpha">
+<a href="https://github.com/nahornyi-ai-lab/granula/releases/latest"><img src="https://img.shields.io/github/v/release/nahornyi-ai-lab/granula?label=release" alt="Latest release"></a>
 </p>
 
 <p align="center">
@@ -76,13 +76,14 @@ Other templates — **Negotiation**, **1:1**, **General meeting** — are Markdo
 
 ## How it works
 
-**1 · It notices the call.** When Zoom, Google Meet, Teams, Slack, Telegram, WhatsApp, FaceTime,
-Discord or a call in the browser holds the microphone for a few seconds, a small panel asks
-*Record the meeting?* One click and you are recording. When the call ends, recording stops on its own.
-Or press **⌥⌘R** anywhere.
+**1 · It notices the call.** When Zoom, Teams, Slack, Telegram, WhatsApp, FaceTime, Discord or a
+call in Chrome, Safari, Arc or Firefox (Google Meet included) holds the microphone for a few seconds,
+a small panel asks *Record the meeting?* One click and you are recording. When the call ends, recording
+stops on its own. In any other browser, or any time, press **⌥⌘R**.
 
-**2 · Me and Them, on separate tracks.** Your microphone is **Me**; the sound of the call app is
-**Them**, captured with a Core Audio process tap. Every phrase knows who said it. On speakers, your
+**2 · Me and Them, on separate tracks.** Your microphone is **Me**; everything the Mac plays except
+Granula itself is **Them**, captured with a Core Audio process tap — so a video or a notification
+playing during the call lands there too. Every phrase knows who said it. On speakers, your
 mic hears the other side too — Granula drops those echoes so each phrase is attributed once.
 
 **3 · Live, as it is said — and translated.** The **Live window** floats over the call with the
@@ -151,7 +152,7 @@ Sources: [where Granola runs](https://www.granola.ai/blog/local-first-ai-notetak
 ## Install
 
 **Download** (Apple Silicon only). Get `Granula.dmg` from the [latest release](https://github.com/nahornyi-ai-lab/granula/releases/latest),
-open it and drag **Granula** to **Applications**. Granula is alpha and not notarized by Apple yet, so
+open it and drag **Granula** to **Applications**. Granula is not notarized by Apple yet, so
 the first time macOS refuses to open it: open **System Settings → Privacy & Security**, scroll down and
 click **Open Anyway** next to Granula. You do this once per version; macOS also asks again for the
 microphone and system audio.

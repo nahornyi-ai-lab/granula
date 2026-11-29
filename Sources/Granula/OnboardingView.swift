@@ -24,7 +24,7 @@ struct OnboardingView: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 44, height: 44)
                 Text("Set up Granula").font(Theme.serif(24))
             }
-            Text("Four steps, once. Audio and transcripts stay on this Mac; for the AI summary the transcript text is sent to Claude.")
+            Text("Four steps, once. Audio and transcripts stay on this Mac. For the AI summary, the transcript text, your notes, the meeting context and the meeting's title, date and attendees are sent to Claude; never the audio.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
