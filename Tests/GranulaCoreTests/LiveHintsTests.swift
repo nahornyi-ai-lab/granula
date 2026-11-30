@@ -62,6 +62,25 @@ import Testing
         #expect(prompt.contains("[00:52] Them: Tell me about your timeline for the migration."))
         #expect(prompt.hasSuffix("They just said: Thanks for having me. Tell me about your timeline for the migration."))
     }
+
+    /// The Decision model list in Hints…: OpenRouter's catalogue, without the key, keeps only models
+    /// that take the judge's request, Bison 1 first. Without it there is nothing to pick.
+    @Test func theCatalogueGivesTheDecisionModelsBisonFirst() async throws {
+        OpenRouterStub.reset()
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [OpenRouterStub.self]
+        let client = OpenRouterClient(session: URLSession(configuration: config),
+                                      baseURL: URL(string: "https://openrouter.stub/api")!)
+
+        let models = try await client.decisionModels()
+
+        #expect(models == [DecisionModel(id: "baseten/bison-1", name: "Baseten: Bison 1"),
+                           DecisionModel(id: "typesafe/jev-1.14", name: "TypeSafe: Jev 1.14")])
+        let request = try #require(OpenRouterStub.requests.first)
+        #expect(request.path == "/api/v1/models")
+        #expect(request.query == "output_modalities=decisions")
+        #expect(request.auth == nil)
+    }
 }
 
 /// Every snapshot the hints published.
@@ -86,9 +105,23 @@ private final class Seen: @unchecked Sendable {
 final class OpenRouterStub: URLProtocol, @unchecked Sendable {
     struct Request {
         var path: String
+        var query: String?
         var auth: String?
         var body: [String: Any]
     }
+
+    /// Three entries as OpenRouter's catalogue lists them (fields cut down): Clairic only
+    /// extracts data, so it has no Decisions endpoint.
+    static let catalogue = #"""
+    {"data":[
+     {"id":"typesafe/jev-1.14","name":"TypeSafe: Jev 1.14","endpoints":["/api/alpha/decisions"],
+      "architecture":{"output_modalities":["decisions"]}},
+     {"id":"cloudflare/clairic","name":"Cloudflare: Clairic","endpoints":["/api/alpha/extractions"],
+      "architecture":{"output_modalities":["decisions"]}},
+     {"id":"baseten/bison-1","name":"Baseten: Bison 1","endpoints":["/api/alpha/decisions"],
+      "architecture":{"output_modalities":["decisions"]}}
+    ]}
+    """#
 
     private static let lock = NSLock()
     nonisolated(unsafe) private static var recorded: [Request] = []
@@ -103,9 +136,12 @@ final class OpenRouterStub: URLProtocol, @unchecked Sendable {
         let path = request.url?.path ?? ""
         let body = (try? JSONSerialization.jsonObject(with: Self.body(of: request))) as? [String: Any] ?? [:]
         Self.lock.withLock {
-            Self.recorded.append(Request(path: path, auth: request.value(forHTTPHeaderField: "Authorization"), body: body))
+            Self.recorded.append(Request(path: path, query: request.url?.query,
+                                         auth: request.value(forHTTPHeaderField: "Authorization"), body: body))
         }
-        if path.hasSuffix("alpha/decisions") {
+        if path.hasSuffix("v1/models") {
+            respond(Self.catalogue, type: "application/json")
+        } else if path.hasSuffix("alpha/decisions") {
             respond(#"{"model":"baseten/bison-1","answers":{"reply":{"type":"noul","noul":0.9}}}"#, type: "application/json")
         } else {
             let pieces = ["We plan it", " for March,", " in two phases."].map { piece in

@@ -1,8 +1,8 @@
 import GranulaCore
 import SwiftUI
 
-/// "Hints…": the OpenRouter key (kept in Granula's key file only), the model that judges whether
-/// a reply is expected, the model that writes it, and "About me".
+/// "Hints…": the OpenRouter key (kept in Granula's key file only), the decision model that judges
+/// whether a reply is expected (picked from OpenRouter's list), the model that writes it, and "About me".
 struct HintsSettingsView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -11,6 +11,7 @@ struct HintsSettingsView: View {
     /// "Other…" is chosen: kept apart from the ID, so typing a variant of a preset
     /// ("…-5.5:nitro") does not switch the picker to that preset halfway.
     @State private var customAnswer = false
+    @State private var catalogue = Catalogue.loading
 
     private static let other = "other"
 
@@ -53,12 +54,41 @@ struct HintsSettingsView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                LabeledContent("Judge model") {
-                    TextField("Judge model", text: $model.hintSettings.judgeModel,
-                              prompt: Text(verbatim: HintSettings.defaultJudgeModel))
+                LabeledContent("Decision model") {
+                    HStack(spacing: 8) {
+                        Picker("Decision model", selection: judgeChoice) {
+                            ForEach(judgeChoices) { choice in
+                                if choice.id == HintSettings.defaultJudgeModel {
+                                    Text("\(choice.name) (default)").tag(choice.id)
+                                } else {
+                                    Text(verbatim: choice.name).tag(choice.id)
+                                }
+                            }
+                        }
                         .labelsHidden()
-                        .textFieldStyle(.roundedBorder)
+                        if case .loading = catalogue {
+                            ProgressView().controlSize(.small)
+                        }
+                    }
                 }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Decides after every turn of the other side whether they expect your reply. Only decision models fit here: instead of text they answer yes or no in a fraction of a second. Chat models such as Claude go in Answer model.")
+                    switch catalogue {
+                    case .noKey:
+                        Text("The list of decision models appears once the OpenRouter key is saved.")
+                    case .failed:
+                        Label("Couldn't load OpenRouter's list of decision models.", systemImage: "exclamationmark.triangle")
+                    case .loaded(let models) where !models.contains(where: { $0.id == model.hintSettings.judge }):
+                        Label("This model is not among OpenRouter's decision models; hints will not work with it.",
+                              systemImage: "exclamationmark.triangle")
+                    default:
+                        EmptyView()
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
                 Picker("Answer model", selection: answerChoice) {
                     Text(verbatim: "Claude Haiku 5.5").tag(HintSettings.haiku)
                     Text(verbatim: "Claude Sonnet 5.5").tag(HintSettings.sonnet)
@@ -72,10 +102,6 @@ struct HintsSettingsView: View {
                             .textFieldStyle(.roundedBorder)
                     }
                 }
-                Text("OpenRouter model IDs. The judge is a decision model: it answers yes or no in a fraction of a second.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: 420)
 
@@ -106,6 +132,50 @@ struct HintsSettingsView: View {
         .padding(24)
         .frame(width: 560)
         .onAppear { customAnswer = !Self.isPreset(model.hintSettings.answerModel) }
+        // On opening, and again when the key is saved or removed.
+        .task(id: model.hasHintKey) { await loadCatalogue() }
+    }
+
+    /// OpenRouter's list of decision models, fetched while the sheet is open.
+    private enum Catalogue {
+        /// No key yet: no request to OpenRouter, as the privacy text promises.
+        case noKey
+        case loading
+        case loaded([DecisionModel])
+        case failed
+    }
+
+    private func loadCatalogue() async {
+        guard model.hasHintKey else { catalogue = .noKey; return }
+        catalogue = .loading
+        do {
+            catalogue = .loaded(try await OpenRouterClient().decisionModels())
+        } catch is CancellationError {
+            // The sheet closed or the key changed; a new load replaces this one.
+        } catch {
+            catalogue = .failed
+        }
+    }
+
+    /// The loaded models, or the default alone; the current choice is always there, on top
+    /// when the list lacks it.
+    private var judgeChoices: [DecisionModel] {
+        var choices: [DecisionModel]
+        if case .loaded(let models) = catalogue {
+            choices = models
+        } else {
+            choices = [DecisionModel.fallback]
+        }
+        let current = model.hintSettings.judge
+        if !choices.contains(where: { $0.id == current }) {
+            choices.insert(DecisionModel(id: current, name: current), at: 0)
+        }
+        return choices
+    }
+
+    /// The saved ID as it is sent (trimmed, the default when empty), so it matches a tag.
+    private var judgeChoice: Binding<String> {
+        Binding { model.hintSettings.judge } set: { model.hintSettings.judgeModel = $0 }
     }
 
     @ViewBuilder
@@ -118,7 +188,7 @@ struct HintsSettingsView: View {
             }
         case .done(let judge, let answer):
             VStack(alignment: .leading, spacing: 2) {
-                checkLine(String(localized: "Judge model"), judge)
+                checkLine(String(localized: "Decision model"), judge)
                 checkLine(String(localized: "Answer model"), answer)
             }
             .font(.caption)

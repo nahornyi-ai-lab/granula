@@ -1,5 +1,6 @@
 /* Granula interface. Keys are the English source texts; checked by scripts/check-strings.py. */
 
+"%@ (default)" = "%@ (predeterminado)";
 "%@ and %lld more" = "%@ y %lld más";
 "%@ · %lld min" = "%@ · %lld min";
 "%@ · in progress" = "%@ · en curso";
@@ -39,6 +40,7 @@
 "Copy summary" = "Copiar resumen";
 "Copy transcript" = "Copiar transcripción";
 "Copy translation" = "Copiar traducción";
+"Couldn't load OpenRouter's list of decision models." = "No se pudo cargar la lista de modelos de decisión de OpenRouter.";
 "Couldn't read the saved key — save it again in Hints…" = "No se pudo leer la clave guardada — guárdala de nuevo en Sugerencias…";
 "Couldn't rename: %@" = "No se pudo renombrar: %@";
 "Couldn't save the key." = "No se pudo guardar la clave.";
@@ -47,6 +49,8 @@
 "Couldn't start recording: %@" = "No se pudo empezar a grabar: %@";
 "Couldn't translate the transcript." = "No se pudo traducir la transcripción.";
 "Couldn't use this folder: %@" = "No se pudo usar esta carpeta: %@";
+"Decides after every turn of the other side whether they expect your reply. Only decision models fit here: instead of text they answer yes or no in a fraction of a second. Chat models such as Claude go in Answer model." = "Tras cada turno de la otra parte decide si esperan tu respuesta. Aquí solo sirven los modelos de decisión (decision models): en lugar de texto responden sí o no en una fracción de segundo. Los modelos de chat como Claude se eligen en Modelo de respuesta.";
+"Decision model" = "Modelo de decisión";
 "Decisions" = "Decisiones";
 "Don't translate" = "No traducir";
 "Done" = "Listo";
@@ -72,7 +76,6 @@
 "Home" = "Inicio";
 "How the other person is doing" = "Cómo está la otra persona";
 "In %lld min: %@" = "En %lld min: %@";
-"Judge model" = "Modelo juez";
 "Key saved" = "Clave guardada";
 "Language" = "Idioma";
 "Language packs" = "Paquetes de idioma";
@@ -122,7 +125,6 @@
 "Open the meeting folder" = "Abrir la carpeta de la reunión";
 "OpenRouter API key" = "Clave API de OpenRouter";
 "OpenRouter is out of credits" = "OpenRouter se ha quedado sin crédito";
-"OpenRouter model IDs. The judge is a decision model: it answers yes or no in a fraction of a second." = "ID de modelos de OpenRouter. El juez es un modelo de decisión: responde sí o no en una fracción de segundo.";
 "Original" = "Original";
 "Other…" = "Otro…";
 "PDF, Word, RTF, OpenDocument, text, Markdown or HTML; or drop files onto the field." = "PDF, Word, RTF, OpenDocument, texto, Markdown o HTML; o arrastra archivos al campo.";
@@ -162,6 +164,7 @@
 "The language to translate from. Auto: each line's own language, among the meeting languages" = "El idioma del que traducir. Auto: el idioma de cada frase, entre los idiomas de las reuniones";
 "The language to translate into" = "El idioma al que traducir";
 "The language to translate into. \"Don't translate\" turns translation off for this meeting only" = "El idioma al que traducir. «No traducir» desactiva la traducción solo en esta reunión";
+"The list of decision models appears once the OpenRouter key is saved." = "La lista de modelos de decisión aparece cuando guardas la clave de OpenRouter.";
 "The model is busy — no hint this time" = "El modelo está ocupado — esta vez no hay sugerencia";
 "The other side's voice — the “Them” track. The check plays a short sound." = "La voz de la otra parte: la pista «Interlocutor». La prueba reproduce un sonido corto.";
 "The speech model isn't downloaded — the transcript appears after the meeting." = "El modelo de voz no está descargado: la transcripción aparecerá después de la reunión.";
@@ -169,6 +172,7 @@
 "The summary will appear after the transcript." = "El resumen aparecerá después de la transcripción.";
 "The transcript will appear when the recording ends." = "La transcripción aparecerá al terminar la grabación.";
 "Them" = "Interlocutor";
+"This model is not among OpenRouter's decision models; hints will not work with it." = "Este modelo no está entre los modelos de decisión de OpenRouter; las sugerencias no funcionarán con él.";
 "Title" = "Título";
 "To" = "Hacia";
 "Today" = "Hoy";

@@ -94,7 +94,7 @@ original small with the translation under it, made on the Mac by macOS's own tra
 
 **4 · A hint when it is your turn (optional).** Add an [OpenRouter](https://openrouter.ai) key in
 **Hints…**; the lightbulb in the Live window turns hints on or off for this meeting. When the other side stops talking, a decision
-model (Bison by default) answers one question in a fraction of a second: does this expect a reply from
+model (Bison by default; **Hints…** lists the others OpenRouter offers) answers one question in a fraction of a second: does this expect a reply from
 you? Only on yes, Claude Haiku writes what you can say — one to three sentences in the speaker's
 language, using only the conversation, the meeting context, your notes and what you wrote in **About me**, with a
 translation under it. *"Okay, got it"* gets no hint; *"Tell me about your timeline"* does, even
@@ -126,7 +126,7 @@ the meeting is background for names and topics, never reported as said in it.
 | Recording both sides of the call | Your Mac |
 | Transcription, live and after the call | Your Mac (Parakeet on Core ML) |
 | Translation | Your Mac (Apple's on-device translation, macOS 26+) |
-| Hints (optional, off without a key) | [OpenRouter](https://openrouter.ai) with your own API key: the decision model `baseten/bison-1` and Claude Haiku 5.5, both changeable. Sent after every turn of the other side: the conversation text and "About me", for the yes/no decision; for each hint also the meeting title, attendee names, your notes and the meeting context. Never audio. The key is kept on this Mac in a file only your account can read (`~/Library/Application Support/Granula`), never in the log. |
+| Hints (optional, off without a key) | [OpenRouter](https://openrouter.ai) with your own API key: the decision model `baseten/bison-1`, picked from OpenRouter's list of decision models, and Claude Haiku 5.5, both changeable. Sent after every turn of the other side: the conversation text and "About me", for the yes/no decision; for each hint also the meeting title, attendee names, your notes and the meeting context. Never audio. With a key saved, **Hints…** also loads OpenRouter's public list of decision models, sending nothing with it. The key is kept on this Mac in a file only your account can read (`~/Library/Application Support/Granula`), never in the log. |
 | Summary | Claude, through the [Claude Code](https://claude.com/claude-code) CLI you are signed in to (`claude -p --model sonnet`). Sent: the transcript text, your notes, the meeting context, and the meeting's title, date and calendar attendees. Never audio. |
 | Storage | Plain files in `~/Documents/Granula/` or any folder you pick in **Meetings folder…** |
 

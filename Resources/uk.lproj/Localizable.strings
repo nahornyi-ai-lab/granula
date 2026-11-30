@@ -1,5 +1,6 @@
 /* Granula interface. Keys are the English source texts; checked by scripts/check-strings.py. */
 
+"%@ (default)" = "%@ (за замовчуванням)";
 "%@ and %lld more" = "%@ і ще %lld";
 "%@ · %lld min" = "%@ · %lld хв";
 "%@ · in progress" = "%@ · триває";
@@ -39,6 +40,7 @@
 "Copy summary" = "Копіювати підсумок";
 "Copy transcript" = "Копіювати розшифровку";
 "Copy translation" = "Копіювати переклад";
+"Couldn't load OpenRouter's list of decision models." = "Не вдалося завантажити список моделей рішень OpenRouter.";
 "Couldn't read the saved key — save it again in Hints…" = "Не вдалося прочитати збережений ключ — збережіть його знову в «Підказки…»";
 "Couldn't rename: %@" = "Не вдалося перейменувати: %@";
 "Couldn't save the key." = "Не вдалося зберегти ключ.";
@@ -47,6 +49,8 @@
 "Couldn't start recording: %@" = "Не вдалося почати запис: %@";
 "Couldn't translate the transcript." = "Не вдалося перекласти розшифровку.";
 "Couldn't use this folder: %@" = "Не вдалося вибрати папку: %@";
+"Decides after every turn of the other side whether they expect your reply. Only decision models fit here: instead of text they answer yes or no in a fraction of a second. Chat models such as Claude go in Answer model." = "Після кожної репліки співрозмовника вирішує, чи чекає він вашої відповіді. Сюди підходять лише моделі рішень (decision models): замість тексту вони за частку секунди відповідають «так» чи «ні». Звичайні моделі на кшталт Claude обираються в «Моделі відповіді».";
+"Decision model" = "Модель рішень (decision)";
 "Decisions" = "Рішення";
 "Don't translate" = "Не перекладати";
 "Done" = "Готово";
@@ -72,7 +76,6 @@
 "Home" = "Головна";
 "How the other person is doing" = "Як справи у співрозмовника";
 "In %lld min: %@" = "Через %lld хв: %@";
-"Judge model" = "Модель-суддя";
 "Key saved" = "Ключ збережено";
 "Language" = "Мова";
 "Language packs" = "Мовні пакети";
@@ -122,7 +125,6 @@
 "Open the meeting folder" = "Відкрити теку зустрічі";
 "OpenRouter API key" = "Ключ API OpenRouter";
 "OpenRouter is out of credits" = "На рахунку OpenRouter закінчилися кошти";
-"OpenRouter model IDs. The judge is a decision model: it answers yes or no in a fraction of a second." = "ID моделей в OpenRouter. Суддя — модель рішень: вона відповідає «так» чи «ні» за частку секунди.";
 "Original" = "Оригінал";
 "Other…" = "Інша…";
 "PDF, Word, RTF, OpenDocument, text, Markdown or HTML; or drop files onto the field." = "PDF, Word, RTF, OpenDocument, текст, Markdown або HTML; або перетягніть файли в поле.";
@@ -162,6 +164,7 @@
 "The language to translate from. Auto: each line's own language, among the meeting languages" = "Мова, з якої перекладати. Авто: мова кожної репліки, з мов зустрічей";
 "The language to translate into" = "Мова, якою перекладати";
 "The language to translate into. \"Don't translate\" turns translation off for this meeting only" = "Мова, якою перекладати. «Не перекладати» вимикає переклад лише для цієї зустрічі";
+"The list of decision models appears once the OpenRouter key is saved." = "Список моделей рішень з’явиться, коли ви збережете ключ OpenRouter.";
 "The model is busy — no hint this time" = "Модель зайнята — цього разу без підказки";
 "The other side's voice — the “Them” track. The check plays a short sound." = "Голос співрозмовника — доріжка «Співрозмовник». Перевірка програє короткий звук.";
 "The speech model isn't downloaded — the transcript appears after the meeting." = "Модель мовлення не завантажена — розшифровка з’явиться після зустрічі.";
@@ -169,6 +172,7 @@
 "The summary will appear after the transcript." = "Підсумок з’явиться після розшифровки.";
 "The transcript will appear when the recording ends." = "Розшифровка з’явиться після завершення запису.";
 "Them" = "Співрозмовник";
+"This model is not among OpenRouter's decision models; hints will not work with it." = "Цієї моделі немає серед моделей рішень OpenRouter: підказки з нею не працюватимуть.";
 "Title" = "Назва";
 "To" = "На мову";
 "Today" = "Сьогодні";

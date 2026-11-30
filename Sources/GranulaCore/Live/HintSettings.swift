@@ -55,3 +55,45 @@ public struct HintSettings: Equatable, Sendable {
         defaults.set(aboutMe, forKey: Self.aboutMeKey)
     }
 }
+
+/// A model the judge can use: one OpenRouter serves through its Decisions API.
+public struct DecisionModel: Equatable, Hashable, Identifiable, Sendable {
+    public let id: String
+    public let name: String
+
+    public init(id: String, name: String) {
+        self.id = id
+        self.name = name
+    }
+
+    /// The default judge, named as OpenRouter's catalogue names it.
+    public static let fallback = DecisionModel(id: HintSettings.defaultJudgeModel, name: "Baseten: Bison 1")
+    /// The request the judge makes; a model in the catalogue must list it.
+    static let endpoint = "/api/alpha/decisions"
+
+    /// The models of OpenRouter's catalogue answer (`GET /api/v1/models?output_modalities=decisions`)
+    /// that take the judge's request, in list order; nil when the answer cannot be read.
+    /// The catalogue also lists models that only extract data (no Decisions endpoint): left out.
+    public static func list(fromCatalogue data: Data) -> [DecisionModel]? {
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let items = object["data"] as? [[String: Any]] else { return nil }
+        var seen = Set<String>()
+        let models = items.compactMap { item -> DecisionModel? in
+            guard let id = item["id"] as? String, !id.isEmpty,
+                  let endpoints = item["endpoints"] as? [String], endpoints.contains(endpoint),
+                  seen.insert(id).inserted else { return nil }
+            let name = (item["name"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? id
+            return DecisionModel(id: id, name: name)
+        }
+        return ordered(models)
+    }
+
+    /// The default first, then by name.
+    public static func ordered(_ models: [DecisionModel]) -> [DecisionModel] {
+        models.sorted { a, b in
+            let aDefault = a.id == HintSettings.defaultJudgeModel, bDefault = b.id == HintSettings.defaultJudgeModel
+            if aDefault != bDefault { return aDefault }
+            return a.name.localizedStandardCompare(b.name) == .orderedAscending
+        }
+    }
+}

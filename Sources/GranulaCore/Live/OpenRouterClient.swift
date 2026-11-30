@@ -120,6 +120,36 @@ public struct OpenRouterClient: Sendable {
         }
     }
 
+    /// OpenRouter's public catalogue of decision models, for the list in Hints…. No key is sent.
+    /// Throws `HintError.offline` or `.busy` (any other status, an unreadable or empty answer),
+    /// or a cancellation.
+    public func decisionModels() async throws -> [DecisionModel] {
+        let url = baseURL.appendingPathComponent("v1/models")
+            .appending(queryItems: [URLQueryItem(name: "output_modalities", value: "decisions")])
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 10
+        let started = Date()
+        let data: Data, response: URLResponse
+        do {
+            (data, response) = try await session.data(for: request)
+        } catch {
+            let mapped = Self.error(from: error)
+            if let hint = mapped as? HintError { Log.event("hint.models", "failed reason=\(hint.tag)") }
+            throw mapped
+        }
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else {
+            Log.event("hint.models", "failed reason=http_\(status)")
+            throw HintError.busy
+        }
+        guard let models = DecisionModel.list(fromCatalogue: data), !models.isEmpty else {
+            Log.event("hint.models", "failed reason=unreadable")
+            throw HintError.busy
+        }
+        Log.event("hint.models", "count=\(models.count) ms=\(Int(Date().timeIntervalSince(started) * 1000))")
+        return models
+    }
+
     private func request(_ path: String, body: [String: Any], key: String, timeout: TimeInterval) throws -> URLRequest {
         var request = URLRequest(url: baseURL.appendingPathComponent(path))
         request.httpMethod = "POST"
