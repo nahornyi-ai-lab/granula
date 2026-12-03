@@ -18,8 +18,8 @@ Recording, transcription and translation stay on your Mac.</p>
 </p>
 
 <p align="center">
-<a href="docs/granula-demo.mp4"><img src="docs/granula-demo.gif" width="820" alt="Granula in 36 seconds: it notices a call, records Me and Them, transcribes on the Mac and writes one note"></a><br>
-<sub>▶ <a href="docs/granula-demo.mp4">Watch the 36-second film with sound</a></sub>
+<a href="docs/granula-demo.mp4"><img src="docs/granula-demo.gif" width="820" alt="Granula in 41 seconds: a Spanish line turns into English, a call with no bot, live translation under every phrase, a suggested reply when it is your turn, and one note in the language of the call"></a><br>
+<sub>▶ <a href="docs/granula-demo.mp4">Watch the 41-second film with sound</a></sub>
 </p>
 
 <p align="center"><b>No bot in the call · No audio in the cloud · No account · Free and open source</b></p>
