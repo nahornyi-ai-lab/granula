@@ -96,8 +96,8 @@ original small with the translation under it, made on the Mac by macOS's own tra
 **Hints…**; the lightbulb in the Live window turns hints on or off for this meeting. When the other side stops talking, a decision
 model (Bison by default; **Hints…** lists the others OpenRouter offers) answers one question in a fraction of a second: does this expect a reply from
 you? Only on yes, Claude Haiku writes what you can say — one to three sentences in the speaker's
-language, using only the conversation, the meeting context, your notes and what you wrote in **About me**, with a
-translation under it. *"Okay, got it"* gets no hint; *"Tell me about your timeline"* does, even
+language that answers the question on the substance, from the conversation, the meeting context, your notes, what you wrote
+in **About me** and, where those say nothing, common professional practice, with a translation under it. *"Okay, got it"* gets no hint; *"Tell me about your timeline"* does, even
 without a question mark.
 
 **5 · Transcribed on your Mac.** After the call, [Parakeet TDT 0.6B v3](https://huggingface.co/FluidInference/parakeet-ultra-coreml)
